@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: crawldata
+  profiles:
+    active: dev
+  config:
+    import: optional:file:.env.properties    
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${DB_URL}
+    username: ${DB_USERNAME_POSTGRES}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate    
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 100
+          batch_versioned_data: true
+        order_inserts: true
+            
+  flyway:
+    enabled: true
+    baseline-on-migrate: true 
+  threads:
+    virtual:
+      enabled: true       
+viettel:
+  iot:
+    base-url: ${VIETTEL_IOT_BASE_URL}
+    login-url: ${VIETTEL_IOT_LOGIN_URL}
+    list-url: ${VIETTEL_IOT_LIST_URL}
+    list-url2: ${VIETTEL_IOT_LIST_URL_V2}
+    detail-url: ${VIETTEL_IOT_DETAIL_URL}
+    username: ${VIETTEL_IOT_USERNAME}
+    password: ${VIETTEL_IOT_PASSWORD}
+    user-id: ${VIETTEL_IOT_USER_ID}
+    page-size: ${VIETTEL_IOT_PAGE_SIZE:500}
+    concurrency: ${VIETTEL_IOT_CONCURRENCY:8}
+    min-delay-ms: ${VIETTEL_IOT_MIN_DELAY_MS:150}      
